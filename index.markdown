@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Home
-description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student at the University of Waterloo. Studying human sexuality, DEI, and psychometrics using Data Science tools."
+description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student at the University of Waterloo. Studying AI-human decision making, DEI, and human sexuality using data science tools."
 ---
 
 <!-- Hero -->
@@ -9,7 +9,7 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student a
     <div class="intro-text">
         <p class="eyebrow">Industrial &amp; Organizational Psychology</p>
         <h1>Duy-Kiet (Keir) Bui</h1>
-        <p class="lede">An aspiring I/O psychologist born in Vietnam, currently pursuing a MASc at the University of Waterloo. I use data science to study psychometrics, human sexuality, and the structures that shape who gets included.</p>
+        <p class="lede">An aspiring I/O psychologist born in Vietnam, currently pursuing a MASc at the University of Waterloo. I use data science to study AI-human decision making, diversity and inclusion, and human sexuality.</p>
         <div class="button-group">
             <a href="#research" class="button primary">Research focus</a>
             <a href="{{ '/about/' | relative_url }}" class="button">About me</a>
@@ -26,18 +26,18 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student a
     <ol class="focus-list">
         <li class="focus-item">
             <span class="num">01</span>
-            <h3>Psychometrics &amp; quantitative analysis</h3>
-            <p>Statistical programming in R and Python to model human traits, validate scales, and explore complex behavioural patterns.</p>
+            <h3>AI-human decision making</h3>
+            <p>How people and AI systems make decisions together, and how judgment, trust, and accountability play out in organizational settings.</p>
         </li>
         <li class="focus-item">
             <span class="num">02</span>
-            <h3>Human sexuality</h3>
-            <p>Intimacy, adult attachment styles, and development, approached from a developmental and quantitative perspective.</p>
+            <h3>Diversity, equity &amp; inclusion</h3>
+            <p>Systemic inequality, regional barriers, and marginalization in academic, professional, and societal structures.</p>
         </li>
         <li class="focus-item">
             <span class="num">03</span>
-            <h3>Diversity, equity &amp; inclusion</h3>
-            <p>Systemic inequality, regional barriers, and marginalization in academic, professional, and societal structures.</p>
+            <h3>Human sexuality</h3>
+            <p>Intimacy, adult attachment styles, and development, approached from a developmental and quantitative perspective.</p>
         </li>
     </ol>
 </section>
