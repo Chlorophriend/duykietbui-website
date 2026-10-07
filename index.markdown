@@ -1,51 +1,58 @@
 ---
 layout: default
 title: Home
-description: "Duy-Kiet (Keir) Bui - Aspiring I/O Psychologist & Research Enthusiast. Studying human sexuality, DEI, and psychometrics using Data Science tools."
+description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student at the University of Waterloo. Studying human sexuality, DEI, and psychometrics using Data Science tools."
 ---
 
-<!-- Hero Intro Section -->
+<!-- Hero -->
 <section id="intro">
-    <div class="avatar">
-        <img src="{{ '/images/avatar.jpg' | relative_url }}" alt="Duy-Kiet (Keir) Bui" />
+    <div class="intro-text">
+        <p class="eyebrow">Industrial &amp; Organizational Psychology</p>
+        <h1>Duy-Kiet (Keir) Bui</h1>
+        <p class="lede">An aspiring I/O psychologist born in Vietnam, currently pursuing a MASc at the University of Waterloo. I use data science to study psychometrics, human sexuality, and the structures that shape who gets included.</p>
+        <div class="button-group">
+            <a href="#research" class="button primary">Research focus</a>
+            <a href="{{ '/about/' | relative_url }}" class="button">About me</a>
+        </div>
     </div>
-    <h1>Duy-Kiet (Keir) Bui</h1>
-    <p>Aspiring I/O Psychologist &bull; Research Enthusiast &bull; Data Science Explorer</p>
-    <div class="button-group">
-        <a href="#about" class="button primary">Learn More</a>
-        <a href="{{ '/blog/' | relative_url }}" class="button">Visit the Blog</a>
+    <div class="portrait">
+        <img src="{{ '/images/avatar.jpg' | relative_url }}" alt="Portrait of Duy-Kiet (Keir) Bui at a lakeside at sunset" />
     </div>
 </section>
 
-<!-- Research Interests Section -->
-<section id="about">
-    <h2 class="section-title">Core Research Focus</h2>
-    <div class="grid-cards">
-        <div class="grid-card">
-            <span class="icon-wrapper">🧬</span>
-            <h3>Psychometrics &amp; Quantitative Analysis</h3>
-            <p>Leveraging statistical programming in R and Python to model human traits, scale validations, and explore complex behavioral patterns.</p>
-        </div>
-        <div class="grid-card">
-            <span class="icon-wrapper">🕯️</span>
-            <h3>Human Sexuality</h3>
-            <p>Exploring intimacy, adult attachment styles, and development from a developmental and quantitative psychological perspective.</p>
-        </div>
-        <div class="grid-card">
-            <span class="icon-wrapper">👥</span>
-            <h3>Diversity, Equity &amp; Inclusion (DEI)</h3>
-            <p>Investigating systemic inequality, regional barriers, and marginalization in academic, professional, and societal structures.</p>
-        </div>
-    </div>
+<!-- Research Interests -->
+<section id="research">
+    <h2 class="section-title">Research focus</h2>
+    <ol class="focus-list">
+        <li class="focus-item">
+            <span class="num">01</span>
+            <h3>Psychometrics &amp; quantitative analysis</h3>
+            <p>Statistical programming in R and Python to model human traits, validate scales, and explore complex behavioural patterns.</p>
+        </li>
+        <li class="focus-item">
+            <span class="num">02</span>
+            <h3>Human sexuality</h3>
+            <p>Intimacy, adult attachment styles, and development, approached from a developmental and quantitative perspective.</p>
+        </li>
+        <li class="focus-item">
+            <span class="num">03</span>
+            <h3>Diversity, equity &amp; inclusion</h3>
+            <p>Systemic inequality, regional barriers, and marginalization in academic, professional, and societal structures.</p>
+        </li>
+    </ol>
 </section>
 
 <!-- Interactive Resume Section -->
 <section id="resume">
-    <h2 class="section-title">Academic &amp; Professional Profile</h2>
+    <h2 class="section-title">Profile</h2>
     <div class="resume-container">
         <div class="resume-grid">
             <div class="resume-column">
                 <h3>Education</h3>
+                <div class="resume-item">
+                    <h4>MASc, University of Waterloo</h4>
+                    <div class="meta">Currently in progress</div>
+                </div>
                 <div class="resume-item">
                     <h4>BSc in Psychology (Honours)</h4>
                     <div class="meta">Minor in Data Science</div>
@@ -58,8 +65,8 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O Psychologist & Research Enthusi
                 </div>
             </div>
             <div class="resume-column">
-                <h3>Technical Toolbox</h3>
-                <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 15px;">
+                <h3>Toolbox</h3>
+                <p class="resume-intro">
                     Combining psychological theories with data analysis methods to unlock data-driven insights.
                 </p>
                 <div class="skills-tags">
@@ -76,14 +83,14 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O Psychologist & Research Enthusi
         </div>
         
         <div class="resume-actions">
-            <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}" class="button primary" download>Download Full CV (PDF)</a>
+            <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}" class="button primary" download>Download CV (PDF)</a>
         </div>
     </div>
 </section>
 
 <!-- Public Posts Section -->
 <section class="posts">
-    <h2 class="section-title">Public Insights &amp; Notes</h2>
+    <h2 class="section-title">Notes</h2>
     <div class="posts-grid">
         {% assign public_posts = site.posts | where_exp: "item", "item.path contains 'public/'" %}
         {% if public_posts.size > 0 %}
@@ -105,9 +112,7 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O Psychologist & Research Enthusi
             </article>
             {% endfor %}
         {% else %}
-            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-secondary);">
-                <p>No public notes available at the moment. Keep an eye out for updates!</p>
-            </div>
+            <p class="empty-note">No public notes yet. Check back soon.</p>
         {% endif %}
     </div>
 </section>

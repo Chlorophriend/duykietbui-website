@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Welcome to My Renovated Portfolio!"
 date: 2026-07-05
 description: "A brand new look for my academic and professional research showcase."
@@ -23,4 +24,4 @@ As an aspiring I/O Psychologist with a background in psychology and data science
 
 If you are looking for my more personal reflections, feel free to visit the **Secret Blog**. However, you will have to solve the **Gatekeeper's Riddle** first to unlock the archive.
 
-Thank you for visiting, and feel free to connect with me via [LinkedIn](https://www.linkedin.com/in/kiet-bui-84953b254/) or check out my work on [GitHub](https://github.com/Chlorophriend).
+Thank you for visiting, and feel free to connect with me via [LinkedIn](https://www.linkedin.com/in/duy-kiet-bui) or check out my work on [GitHub](https://github.com/Chlorophriend).

@@ -45,32 +45,22 @@ function initTheme() {
     const themeToggle = document.getElementById('theme-toggle');
     if (!themeToggle) return;
 
-    // Check localStorage or system preference
-    const savedTheme = safeGetItem('localStorage', 'theme');
-    
-    // Set initial theme (default to dark mode if nothing is saved)
-    if (savedTheme === 'light') {
-        document.documentElement.setAttribute('data-theme', 'light');
-        themeToggle.innerHTML = '🌙'; // Moon icon for switching to dark
-    } else {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        themeToggle.innerHTML = '☀️'; // Sun icon for switching to light
+    const root = document.documentElement;
+
+    function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        themeToggle.textContent = isDark ? 'Light' : 'Dark';
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     }
 
-    // Toggle theme on click
+    // Light is the default; a saved choice wins.
+    apply(safeGetItem('localStorage', 'theme') === 'dark' ? 'dark' : 'light');
+
     themeToggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        if (currentTheme === 'light') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            safeSetItem('localStorage', 'theme', 'dark');
-            themeToggle.innerHTML = '☀️';
-            themeToggle.setAttribute('aria-label', 'Switch to light mode');
-        } else {
-            document.documentElement.setAttribute('data-theme', 'light');
-            safeSetItem('localStorage', 'theme', 'light');
-            themeToggle.innerHTML = '🌙';
-            themeToggle.setAttribute('aria-label', 'Switch to dark mode');
-        }
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        safeSetItem('localStorage', 'theme', next);
+        apply(next);
     });
 }
 
@@ -128,7 +118,7 @@ function initPasswordGate() {
             if (val === correctPassword) {
                 // Success animation
                 errorMsg.style.display = 'none';
-                input.style.borderColor = 'var(--accent-color)';
+                input.style.borderColor = 'var(--lavender-ink)';
                 
                 // Set unlock in session
                 safeSetItem('sessionStorage', 'blogUnlocked', 'true');
@@ -150,7 +140,7 @@ function initPasswordGate() {
             } else {
                 // Error display
                 errorMsg.style.display = 'block';
-                input.style.borderColor = '#ff4a4a';
+                input.style.borderColor = 'var(--peach-ink)';
                 input.classList.add('shake');
                 setTimeout(() => input.classList.remove('shake'), 500);
             }

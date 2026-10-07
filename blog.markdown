@@ -7,16 +7,15 @@ description: "A private journal of reflections, thoughts, and daily notes. Solve
 
 <!-- The Gatekeeper's Riddle Password Gate -->
 <div id="password-gate">
-    <!-- Pulsing Keyhole SVG Icon -->
-    <div style="margin-bottom: 25px;">
-        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="animation: pulse 2s infinite ease-in-out;">
+    <div class="gate-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"></path>
             <path d="M12 12v4"></path>
             <path d="M11 16h2"></path>
         </svg>
     </div>
-    
+
     <h2>The Gatekeeper's Riddle</h2>
 
     <div class="riddle-text">
@@ -30,7 +29,7 @@ description: "A private journal of reflections, thoughts, and daily notes. Solve
 
     <form id="password-form">
         <input type="text" id="password-input" autocomplete="off" placeholder="Type your answer..." aria-label="Passcode Input">
-        <div style="margin-top: 20px;">
+        <div class="gate-submit" style="margin-top: 20px;">
             <button type="submit" class="button primary">Unlock Archive</button>
         </div>
     </form>
@@ -42,9 +41,9 @@ description: "A private journal of reflections, thoughts, and daily notes. Solve
 
 <!-- Protected Blog Archive -->
 <div id="protected-content" style="display: none; opacity: 0;">
-    <header style="text-align: center; margin-bottom: 40px;">
-        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">The Secret Archive</h1>
-        <p style="color: var(--text-secondary); font-style: italic;">Transformation complete. Welcome inside.</p>
+    <header class="archive-header">
+        <h1>The Secret Archive</h1>
+        <p>Transformation complete. Welcome inside.</p>
     </header>
 
     <!-- Filter and Sorting Bar -->
@@ -89,11 +88,3 @@ description: "A private journal of reflections, thoughts, and daily notes. Solve
         {% endfor %}
     </section>
 </div>
-
-<!-- Inline keyframe styling for keyhole pulsing -->
-<style>
-@keyframes pulse {
-    0%, 100% { opacity: 0.6; transform: scale(1); filter: drop-shadow(0 0 2px rgba(139, 92, 246, 0.2)); }
-    50% { opacity: 1; transform: scale(1.08); filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.6)); }
-}
-</style>

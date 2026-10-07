@@ -7,7 +7,7 @@ description: "Learn more about Duy-Kiet (Keir) Bui, his background in Psychology
 
 I am a researcher, writer, and aspiring industrial-organizational (I/O) psychologist born and raised in Vietnam. My work sits at the intersection of human behavior and statistical analysis, merging qualitative psychological concepts with data science methods to study systemic and individual human phenomena. 
 
-I graduated with a **Bachelor of Science in Psychology (Honours)** and a **Minor in Data Science**. Since graduation, I have focused on using statistical modeling to quantify, understand, and address behavioral and organizational challenges.
+I graduated with a **Bachelor of Science in Psychology (Honours)** and a **Minor in Data Science**. I am currently pursuing a MASc at the University of Waterloo, where I focus on using statistical modeling to quantify, understand, and address behavioral and organizational challenges.
 
 ***
 
@@ -26,6 +26,7 @@ My academic inquiries and research focus principally on three major spheres:
 My academic drive is fueled by a desire to address the disparities in my home country, Vietnam. I believe that structural inequalities—whether economic, social, or physical—often stem from gaps in accessible, scientific knowledge. 
 
 My long-term ambition is to use statistical and research tools to gather data on topics that are often under-studied or under-reported:
+
 - Mapping provincial and regional discrimination.
 - Quantifying gender disparities and the prevalence of domestic abuse.
 - Empowering underprivileged communities in Vietnam with scientific tools and educational access.
@@ -39,5 +40,5 @@ I see science not just as an academic pursuit, but as a vehicle for social equit
 I am always open to discussing research collaborations, statistical methodology, I/O psychology, or data science applications in social science.
 
 * **Email:** [student.duykietbui@gmail.com](mailto:student.duykietbui@gmail.com)
-* **LinkedIn:** [Duy-Kiet (Keir) Bui](https://www.linkedin.com/in/kiet-bui-84953b254/)
+* **LinkedIn:** [Duy-Kiet (Keir) Bui](https://www.linkedin.com/in/duy-kiet-bui)
 * **GitHub:** [Chlorophriend](https://github.com/Chlorophriend)

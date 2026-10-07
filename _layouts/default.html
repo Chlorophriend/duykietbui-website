@@ -22,31 +22,25 @@
     <meta property="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" />
     
     <!-- Stylesheets -->
+    <meta name="theme-color" content="#FBF6F0" />
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
     <link rel="icon" type="image/png" href="{{ '/images/logo.png' | relative_url }}">
 
     <!-- Inline script to prevent theme flashing on load -->
     <script>
-        const savedTheme = localStorage.getItem('theme');
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (savedTheme === 'light') {
-            document.documentElement.setAttribute('data-theme', 'light');
-        } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
+        var savedTheme = null;
+        try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
     </script>
 </head>
 <body>
 
     <div id="wrapper">
 
-        <header id="header">
-            <a href="{{ '/' | relative_url }}" class="logo">{{ site.title }}</a>
-        </header>
-
-        <nav id="nav">
+        <nav id="nav" aria-label="Primary">
+            <a href="{{ '/' | relative_url }}" class="brand">{{ site.title }}</a>
             <button id="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
-                &#9776;
+                Menu
             </button>
 
             <ul class="links">
@@ -64,7 +58,7 @@
             <div class="actions-container">
                 <ul class="icons">
                     <li>
-                        <a href="https://www.linkedin.com/in/kiet-bui-84953b254/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <a href="https://www.linkedin.com/in/duy-kiet-bui" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                             LinkedIn
                         </a>
                     </li>
@@ -74,7 +68,7 @@
                         </a>
                     </li>
                 </ul>
-                <button id="theme-toggle" aria-label="Switch theme">☀️</button>
+                <button id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark</button>
             </div>
         </nav>
 
@@ -83,10 +77,7 @@
         </main>
 
         <footer id="footer">
-            <div class="copyright">
-                <p>&copy; {{ "now" | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
-                <p>Designed with care for a modern footprint.</p>
-            </div>
+            <span>&copy; {{ "now" | date: "%Y" }} {{ site.title }}</span>
         </footer>
 
     </div>
