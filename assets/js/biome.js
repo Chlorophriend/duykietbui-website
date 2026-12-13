@@ -139,40 +139,10 @@
             p.outline(C('#8E97AB'));
             return p;
         },
-        satellite() {
-            const p = new Pix(46, 30);
-            // solar panels
-            [[2, 15], [30, 15]].forEach(([x0, y0]) => {
-                for (let y = y0; y < y0 + 9; y++) for (let x = x0; x < x0 + 14; x++) {
-                    const edge = y === y0 || y === y0 + 8 || x === x0 || x === x0 + 13;
-                    const grid = (x - x0) % 3 === 0 || (y - y0) % 4 === 0;
-                    p.set(x, y, edge ? C('#1A2238') : grid ? C('#7FA2DC') : ((x + y) % 5 === 0 ? C('#3D63A8') : C('#2C4C8C')));
-                }
-            });
-            for (let x = 16; x < 30; x++) { p.set(x, 19, C('#9AA0AA')); p.set(x, 20, C('#6C727C')); }
-            // body (gold foil)
-            for (let y = 11; y < 27; y++) for (let x = 18; x < 28; x++) {
-                const edge = y === 11 || y === 26 || x === 18 || x === 27;
-                p.set(x, y, edge ? C('#3A2A10') : x === 19 ? C('#F2D27A') : (y % 3 === 0 ? C('#B07D22') : C('#D9A441')));
-            }
-            p.set(25, 23, C('#5BE37A')); // status light
-            // antenna mast + dish
-            for (let y = 5; y < 11; y++) { p.set(22, y, C('#C9CED8')); p.set(23, y, C('#8D93A0')); }
-            for (let x = 19; x < 27; x++) p.set(x, 5, C('#E3E7EE'));
-            p.set(18, 4, C('#E3E7EE')); p.set(27, 4, C('#E3E7EE'));
-            for (let x = 20; x < 26; x++) p.set(x, 6, C('#9AA0AA'));
-            p.set(22, 2, C('#E05A47')); p.set(23, 2, C('#E05A47')); p.set(22, 3, C('#C9CED8')); p.set(23, 3, C('#8D93A0'));
-            return p;
-        },
-        wave(r) {
-            const w = 2 * r + 3, h = r + 2, p = new Pix(w, h), cx = w / 2, cy = h;
-            for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-                const dx = x + 0.5 - cx, dy = y + 0.5 - cy, d = Math.sqrt(dx * dx + dy * dy);
-                const ang = Math.abs(Math.atan2(dx, -dy));
-                if (Math.abs(d - r) < 0.75 && ang < 0.95) p.set(x, y, C('#F2C14E'));
-            }
-            return p;
-        },
+        satellite() { return satellite(); },
+        wave1() { return satWave(0); },
+        wave2() { return satWave(1); },
+        wave3() { return satWave(2); },
         nest() {
             const p = new Pix(30, 11), tones = ['#6B4A2B', '#8A6438', '#4A3020', '#A88050'].map(C);
             for (let y = 2; y < 11; y++) for (let x = 0; x < 30; x++) {
@@ -203,6 +173,62 @@
         bulbPlantShort(night) { return bulbPlant(56, night, 2); },
         tree() { return tree(); }
     };
+
+    /* Satellite, drawn on a diagonal: cylindrical body with a dark end cap,
+       two blue solar wings (each split in two), and a dish with a feed horn.
+       (s, t) are coordinates along the body axis and along the wings. */
+    const SAT = { W: 76, H: 64, cx: 46, cy: 26, ax: 0.8, ay: -0.6, px: 0.6, py: 0.8 };
+    const satPoint = (s, t) => [SAT.cx + s * SAT.ax + t * SAT.px, SAT.cy + s * SAT.ay + t * SAT.py];
+    function satellite() {
+        const p = new Pix(SAT.W, SAT.H);
+        for (let y = 0; y < SAT.H; y++) for (let x = 0; x < SAT.W; x++) {
+            const dx = x + 0.5 - SAT.cx, dy = y + 0.5 - SAT.cy;
+            const s = dx * SAT.ax + dy * SAT.ay, t = dx * SAT.px + dy * SAT.py, at = Math.abs(t);
+            let col = null;
+            if (Math.abs(s) <= 6.5 && at >= 6.5 && at <= 27) {               // solar wings
+                const edge = Math.abs(s) > 5.6 || at < 7.4 || at > 26.1;
+                const gap = at > 16.1 && at < 17.5;
+                const line = Math.abs(((at - 7) % 3.1) - 1.55) > 1.15 || Math.abs(((s + 6.5) % 4.3) - 2.15) > 1.7;
+                col = gap ? C('#8A93A3') : edge ? C('#1A2238') : line ? C('#8FB2E8') : (s < -1.5 ? C('#3D63A8') : C('#2C4C8C'));
+            } else if (Math.abs(s) <= 0.9 && at > 4.5 && at < 6.5) {        // struts
+                col = C('#9AA0AA');
+            } else if (s >= -10 && s <= 9 && at <= 5) {                       // body
+                col = t < -2.5 ? C('#E4E8EE') : t < 1 ? C('#C2C8D2') : t < 3.5 ? C('#9AA2AE') : C('#6E7684');
+                if ([-6, -1, 4].some((k) => Math.abs(s - k) < 0.55)) col = C('#7E8794');
+                if ((s > -4.2 && s < -2 && Math.abs(t) < 1.2) || (s > 1 && s < 3 && t > 1.6 && t < 3.4)) col = C('#3B4250');
+            } else if (s > 9 && s <= 14 && at <= 6) {                         // end cap
+                col = s < 10.2 ? C('#2A303B') : t < -3 ? C('#5A6272') : C('#3C4350');
+            } else if (s >= -15.5 && s < -10 && at <= 2) {                      // neck
+                col = t < 0 ? C('#C2C8D2') : C('#9AA2AE');
+            }
+            const ds = s + 18;
+            if (!col && (ds * ds) / 10 + (t * t) / 100 <= 1) {               // dish
+                col = (ds * ds) / 10 + (t * t) / 100 > 0.75 ? C('#E3E7EE') : ds < 0 ? (t < 0 ? C('#D3D8E0') : C('#B5BCC6')) : C('#8D95A3');
+            }
+            if (col) p.set(x, y, col);
+        }
+        // feed horn and its two supports
+        const line = (s0, t0, s1, t1, col) => {
+            for (let k = 0; k <= 30; k++) { const [x, y] = satPoint(lerp(s0, s1, k / 30), lerp(t0, t1, k / 30)); p.set(Math.floor(x), Math.floor(y), col); }
+        };
+        line(-18, -9.5, -25, 0, C('#9AA2AE'));
+        line(-18, 9.5, -25, 0, C('#6E7684'));
+        line(-18, 0, -25, 0, C('#6E7684'));
+        const [fx, fy] = satPoint(-25.6, 0);
+        p.set(Math.floor(fx), Math.floor(fy), C('#3B4250')); p.set(Math.floor(fx) + 1, Math.floor(fy), C('#3B4250'));
+        p.outline(C('#141A28'));
+        return p;
+    }
+    /* One signal arc, sized to overlay the satellite canvas; arcs open away from the dish. */
+    function satWave(k) {
+        const p = new Pix(SAT.W, SAT.H), [ox, oy] = satPoint(-26, 0), r = [5, 10, 15][k];
+        for (let y = 0; y < SAT.H; y++) for (let x = 0; x < SAT.W; x++) {
+            const dx = x + 0.5 - ox, dy = y + 0.5 - oy, d = Math.hypot(dx, dy);
+            const cos = (dx * -SAT.ax + dy * -SAT.ay) / (d || 1);
+            if (Math.abs(d - r) < 0.8 && cos > Math.cos(0.85)) p.set(x, y, C('#F2C14E'));
+        }
+        return p;
+    }
 
     /* Hanging-bulb plant: a stem that hooks over at the top, with a glass-like fruit hanging from the tip. */
     function bulbPlant(H, night, seed) {
@@ -464,7 +490,7 @@
     }
 
     function drawPark(cv, variant) {
-        const [W, H] = sizeScene(cv), p = new Pix(W, H), night = variant === 'night';
+        const [W, H] = sizeScene(cv), p = new Pix(W, H), night = variant === 'dark';
         const ground = Math.round(H * 0.84), horizon = Math.round(H * 0.7);
         if (night) bands(p, C('#0A1128'), C('#26365C'), 7, 0, horizon + 8);
         else bands(p, C('#7FB8E6'), C('#DDEFF0'), 7, 0, horizon + 8);
@@ -501,6 +527,24 @@
     }
 
     /* ======================================================================
+       One theme for the whole site
+       ====================================================================== */
+    const themeListeners = [];
+    const getTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    function setTheme(t) {
+        if (t === getTheme()) return;
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem('theme', t); } catch (e) { /* storage blocked (file://) */ }
+        syncPressed();
+        themeListeners.forEach((fn) => fn(t));
+    }
+    function syncPressed() {
+        const t = getTheme();
+        document.querySelectorAll('[data-set-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setMode === t)));
+        document.querySelectorAll('.bulb-plant').forEach((b) => b.setAttribute('aria-pressed', String(t === 'dark')));
+    }
+
+    /* ======================================================================
        LAYER 01 · Stratosphere: far sun / moon set light or dark
        ====================================================================== */
     function initStrat() {
@@ -511,27 +555,8 @@
         redraw();
         onResize(redraw);
         sec.querySelectorAll('[data-set-mode]').forEach((btn) => {
-            btn.addEventListener('click', () => setMode(sec, btn.dataset.setMode));
+            btn.addEventListener('click', () => setTheme(btn.dataset.setMode));
         });
-        sync(sec);
-
-        // satellite signal arcs
-        const sig = sec.querySelector('.sat-signal');
-        if (sig) sig.querySelectorAll('i').forEach((i, k) => {
-            const cv = document.createElement('canvas');
-            const pix = SPRITES.wave([5, 9, 13][k]);
-            pix.toCanvas(cv);
-            cv.style.width = pix.w * 3 + 'px'; cv.style.height = pix.h * 3 + 'px';
-            i.appendChild(cv);
-        });
-    }
-
-    function setMode(sec, mode) {
-        sec.dataset.mode = mode;
-        sync(sec);
-    }
-    function sync(sec) {
-        sec.querySelectorAll('[data-set-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setMode === sec.dataset.mode)));
     }
 
     /* ======================================================================
@@ -543,7 +568,7 @@
         const cv = sec.querySelector('.sky-canvas'), sunBtn = sec.querySelector('.sky-sun'), moonBtn = sec.querySelector('.sky-moon');
         const ctx = cv.getContext('2d');
         let W = 0, H = 0, img = null, stars = [], clouds = [];
-        let p = sec.dataset.mode === 'night' ? 1 : 0; // 0 = day, 1 = night
+        let p = getTheme() === 'dark' ? 1 : 0; // 0 = day, 1 = night
         let starAngle = 0, spin = 0, anim = null, visible = false, last = 0, cloudBoost = 0;
 
         const KEYS = [ // [p, top, bottom]
@@ -636,7 +661,6 @@
                 p = lerp(anim.from, anim.to, smooth(t));
                 spin = anim.dir * 0.03 * Math.sin(Math.PI * t);
                 cloudBoost = Math.sin(Math.PI * t);
-                if (!anim.swapped && t >= 0.5) { sec.dataset.mode = anim.to === 1 ? 'night' : 'day'; anim.swapped = true; }
                 if (t >= 1) { anim = null; spin = 0; cloudBoost = 0; sec.classList.remove('is-turning'); }
             }
             const idleSpin = reduceMotion ? 0 : 0.00004 * dt;
@@ -650,19 +674,18 @@
         }
 
         function go(to) {
-            if (anim) return;
             const from = p;
-            if (from === to) return;
-            if (reduceMotion) { p = to; sec.dataset.mode = to === 1 ? 'night' : 'day'; render(0); return; }
-            anim = { from, to, start: performance.now(), dur: 2800, dir: to === 1 ? 1 : -1, swapped: false };
-            sec.classList.add('is-turning');
-            if (!visible) requestAnimationFrame(loop);
+            if (from === to && !anim) return;
+            if (reduceMotion) { anim = null; p = to; render(0); return; }
+            anim = { from, to, start: performance.now(), dur: 2800, dir: to === 1 ? 1 : -1 };
+                        if (!visible) requestAnimationFrame(loop);
         }
 
         sunBtn.querySelector('canvas') && paintSprite(sunBtn.querySelector('canvas'));
         moonBtn.querySelector('canvas') && paintSprite(moonBtn.querySelector('canvas'));
-        sunBtn.addEventListener('click', () => go(1));
-        moonBtn.addEventListener('click', () => go(0));
+        sunBtn.addEventListener('click', () => setTheme('dark'));
+        moonBtn.addEventListener('click', () => setTheme('light'));
+        themeListeners.push((t) => go(t === 'dark' ? 1 : 0));
 
         setup(); render(0);
         onResize(() => { setup(); render(0); });
@@ -676,25 +699,25 @@
        LAYER 03 · Park: bulb plants toggle day / night; nest hides in the tree
        ====================================================================== */
     function initPark() {
-        const sec = document.getElementById('park');
-        if (!sec) return;
-        const scenes = sec.querySelectorAll('canvas[data-scene="park"]');
+        // park meadow: the home page's last layer, and the backdrop of every subpage
+        const scenes = document.querySelectorAll('canvas[data-scene="park"]');
         const redraw = () => scenes.forEach((cv) => drawPark(cv, cv.dataset.variant));
         redraw();
         onResize(redraw);
+
+        const sec = document.getElementById('park');
+        if (!sec) return;
 
         const plants = [...sec.querySelectorAll('.bulb-plant canvas')];
         const paintPlants = (night, stagger) => plants.forEach((cv, i) => {
             const run = () => paintSprite(cv, night);
             if (stagger && !reduceMotion) setTimeout(run, 120 + i * 140); else run();
         });
-        paintPlants(sec.dataset.mode === 'night', false);
+        paintPlants(getTheme() === 'dark', false);
         sec.querySelectorAll('.bulb-plant').forEach((b) => b.addEventListener('click', () => {
-            const night = sec.dataset.mode !== 'night';
-            sec.dataset.mode = night ? 'night' : 'day';
-            sec.querySelectorAll('.bulb-plant').forEach((x) => x.setAttribute('aria-pressed', String(night)));
-            paintPlants(night, true);
+            setTheme(getTheme() === 'dark' ? 'light' : 'dark');
         }));
+        themeListeners.push((t) => paintPlants(t === 'dark', true));
 
         // tree + nest position
         const treeCv = sec.querySelector('canvas[data-sprite="tree"]');
@@ -722,21 +745,6 @@
         }
     }
 
-    /* ======================================================================
-       Altimeter: highlight the current layer
-       ====================================================================== */
-    function initAltimeter() {
-        const links = [...document.querySelectorAll('.altimeter a')];
-        if (!links.length) return;
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((en) => {
-                if (!en.isIntersecting) return;
-                links.forEach((a) => a.classList.toggle('is-here', a.dataset.layer === en.target.id));
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        links.forEach((a) => { const s = document.getElementById(a.dataset.layer); if (s) io.observe(s); });
-    }
-
     const resizeFns = [];
     let resizeT = 0;
     function onResize(fn) { resizeFns.push(fn); }
@@ -754,7 +762,9 @@
         initStrat();
         initSky();
         initPark();
-        initAltimeter();
+        const hudTheme = document.querySelector('.hud-theme');
+        if (hudTheme) hudTheme.addEventListener('click', () => setTheme(getTheme() === 'dark' ? 'light' : 'dark'));
+        syncPressed();
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

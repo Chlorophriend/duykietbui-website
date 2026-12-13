@@ -1,86 +1,27 @@
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" />
-    <meta name="author" content="{{ site.title }}" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
-    <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" />
-    <meta property="og:url" content="{{ page.url | absolute_url }}" />
-    <meta property="og:image" content="{{ '/images/avatar.jpg' | absolute_url }}" />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
-    <meta property="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" />
-    
-    <!-- Stylesheets -->
-    <meta name="theme-color" content="#FBF6F0" />
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
-    <link rel="icon" type="image/png" href="{{ '/images/logo.png' | relative_url }}">
-
-    <!-- Inline script to prevent theme flashing on load -->
-    <script>
-        var savedTheme = null;
-        try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
-    </script>
+{% include biome-head.html %}
 </head>
-<body>
+<body class="biome-page sub-page">
+{% include biome-hud.html %}
 
-    <div id="wrapper">
-
-        <nav id="nav" aria-label="Primary">
-            <a href="{{ '/' | relative_url }}" class="brand">{{ site.title }}</a>
-            <button id="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
-                Menu
-            </button>
-
-            <ul class="links">
-                <li class="{% if page.url == '/' %}active{% endif %}">
-                    <a href="{{ '/' | relative_url }}">My Portfolio</a>
-                </li>
-                <li class="{% if page.url contains '/about/' %}active{% endif %}">
-                    <a href="{{ '/about/' | relative_url }}">About</a>
-                </li>
-            </ul>
-
-            <div class="actions-container">
-                <ul class="icons">
-                    <li>
-                        <a href="https://www.linkedin.com/in/duy-kiet-bui" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                            LinkedIn
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/Chlorophriend" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                            GitHub
-                        </a>
-                    </li>
-                </ul>
-                <button id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark</button>
-            </div>
-        </nav>
-
-        <main id="main">
-            {{ content }}
-        </main>
-
-        <footer id="footer">
-            <span>&copy; {{ "now" | date: "%Y" }} {{ site.title }}</span>
-        </footer>
-
+    <!-- Subpages sit at ground level: the park meadow, same day / night as the home page -->
+    <div class="page-backdrop" aria-hidden="true">
+        <canvas class="layer-bg" data-scene="park" data-variant="light"></canvas>
+        <canvas class="layer-bg" data-scene="park" data-variant="dark"></canvas>
     </div>
 
-    <!-- Main JS script -->
-    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    <main id="main" class="page-shell">
+        <div class="panel">
+            <div class="panel-in">
+                {{ content }}
+            </div>
+        </div>
+        <p class="page-foot">&copy; {{ "now" | date: "%Y" }} {{ site.title }}</p>
+    </main>
 
+    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/biome.js' | relative_url }}"></script>
 </body>
 </html>

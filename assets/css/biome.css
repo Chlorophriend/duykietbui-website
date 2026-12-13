@@ -1,106 +1,115 @@
 /* ==========================================================================
-   Biome layout: Stratosphere -> Sky -> Park
-   Home page only (layout: biome). About / Blog keep main.css.
+   Biome theme — used by every page.
+   Home: Stratosphere -> Sky -> Park. Subpages: content over the park meadow.
 
-   Type: Pixelify Sans for headings and labels (the pixel voice),
-         Source Serif 4 for reading text (the formal, CV voice),
-         IBM Plex Mono for dates and metadata (the instrument readout).
-   Every layer owns its own light/dark palette through data-mode.
-   Corners are notched with clip-path instead of rounded, so panels read
-   as pixel frames rather than app cards.
+   Type: two families only.
+     Pixelify Sans  — headings and the name (the pixel voice)
+     Source Serif 4 — everything else: body, labels, dates, buttons (the CV voice)
+   Theme: one switch for the whole site, stored as html[data-theme] and in
+   localStorage("theme"). Every sun, moon and bulb plant flips the same value.
+   Corners are notched with clip-path instead of rounded.
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+:root, :root[data-theme="light"] {
+    --ink: #1B2638; --soft: #4A566B; --paper: #FBF8F0; --frame: #1B2638;
+    --rule: #D2CCBD; --accent: #A4471B; --on-accent: #FBF8F0; --link: #A4471B;
+    --seam-sky: #3B7AC8; --seam-park: #7FB8E6;
+    --bg: #7FB8E6;
+}
+:root[data-theme="dark"] {
+    --ink: #ECE8DA; --soft: #B3B6C6; --paper: #111933; --frame: #7D8BBA;
+    --rule: #2E3A62; --accent: #F0C96A; --on-accent: #111933; --link: #F0C96A;
+    --seam-sky: #070C24; --seam-park: #0A1128;
+    --bg: #0A1128;
+}
+
+html { scroll-behavior: smooth; background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body.biome-page {
     margin: 0;
-    background: #070A14;
-    color: #E6E9F2;
+    background: var(--bg);
+    color: var(--ink);
     font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
     font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
 
-.biome-page h1, .biome-page h2, .biome-page h3, .biome-page h4 {
+.biome-page h1, .biome-page h2, .pixel {
     font-family: "Pixelify Sans", "Courier New", monospace;
     font-weight: 500;
     line-height: 1.15;
     margin: 0;
 }
-
+.biome-page h3, .biome-page h4 { font-family: inherit; font-weight: 600; line-height: 1.3; margin: 0; }
 .biome-page p { margin: 0; }
-.biome-page a { color: var(--link, inherit); }
+.biome-page a { color: var(--link); }
 
 canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
 [data-sprite] { width: calc(var(--w, 16) * var(--px, 3) * 1px); height: calc(var(--h, 16) * var(--px, 3) * 1px); }
 
 .skip-link {
     position: absolute; left: -999px; top: 0; z-index: 100;
-    background: #F2C14E; color: #070A14; padding: 8px 12px; font-family: "IBM Plex Mono", monospace;
+    background: #F2C14E; color: #070A14; padding: 8px 12px;
 }
 .skip-link:focus { left: 8px; top: 8px; }
-
 :focus-visible { outline: 3px solid #F2C14E; outline-offset: 3px; }
 
-/* ---------- HUD (top bar) ---------- */
+/* ---------- HUD (top bar, all pages) ---------- */
 .hud {
     position: fixed; inset: 0 0 auto 0; z-index: 50;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     padding: 10px clamp(16px, 4vw, 40px);
     background: rgba(7, 10, 20, 0.92);
     border-bottom: 3px solid #1B2440;
-    font-family: "Pixelify Sans", monospace;
 }
-.hud-brand { color: #E6E9F2; text-decoration: none; font-size: 1.05rem; letter-spacing: 0.02em; }
-.hud-links { display: flex; gap: 22px; }
-.hud-links a { color: #A8B0C6; text-decoration: none; font-size: 0.95rem; }
-.hud-links a:hover { color: #F2C14E; }
+.hud .hud-brand { font-family: "Pixelify Sans", monospace; color: #E6E9F2; text-decoration: none; font-size: 1.05rem; }
+.hud-links { display: flex; align-items: center; gap: 22px; }
+.hud .hud-links a { color: #C2C8D8; text-decoration: none; font-size: 0.98rem; }
+.hud .hud-links a:hover, .hud .hud-links a[aria-current="page"] { color: #F2C14E; }
+.hud-theme { border: 0; padding: 4px; background: none; cursor: pointer; --px: 2; }
+.hud-theme canvas { display: none; }
+:root[data-theme="light"] .hud-theme .ht-moon,
+:root[data-theme="dark"]  .hud-theme .ht-sun { display: block; }
 
-/* ---------- Altimeter (right edge) ---------- */
-.altimeter {
-    position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 40;
-    display: flex; flex-direction: column; gap: 26px;
-    padding: 14px 10px; background: rgba(7, 10, 20, 0.82);
-    clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
-}
-.altimeter a { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #6F7894; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; }
-.alt-tick { width: 10px; height: 4px; background: currentColor; }
-.alt-label em { display: block; font-style: normal; font-family: "Pixelify Sans", monospace; font-size: 0.8rem; }
-.altimeter a.is-here { color: #F2C14E; }
-.altimeter a.is-here .alt-tick { width: 16px; }
-@media (max-width: 960px) { .altimeter { display: none; } }
-
-/* ---------- Shared layer scaffolding ---------- */
+/* ---------- Layer scaffolding (home) ---------- */
 .layer { position: relative; overflow: clip; color: var(--ink); }
 .layer-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.layer-bg[data-variant] { opacity: 0; transition: opacity 0.9s steps(6); }
-.layer[data-mode="light"] .layer-bg[data-variant="light"],
-.layer[data-mode="dark"]  .layer-bg[data-variant="dark"],
-.layer[data-mode="day"]   .layer-bg[data-variant="day"],
-.layer[data-mode="night"] .layer-bg[data-variant="night"] { opacity: 1; }
+.layer-bg[data-variant] { opacity: 0; transition: opacity 0.9s ease; }
+:root[data-theme="light"] .layer-bg[data-variant="light"],
+:root[data-theme="dark"]  .layer-bg[data-variant="dark"] { opacity: 1; }
 
 /* sticky backdrop: the scene stays in view while the layer's content scrolls over it */
 .backdrop { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; overflow: hidden; }
 
+/* seams: each layer melts into the colour at the top of the next one */
+.layer-strat::after, .layer-sky::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55vh; z-index: 1; pointer-events: none;
+}
+.layer-strat::after { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--seam-sky) 55%, transparent) 55%, var(--seam-sky)); }
+.layer-sky::after   { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--seam-park) 60%, transparent) 60%, var(--seam-park)); }
+.layer-sky::before, .layer-park::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30vh; z-index: 1; pointer-events: none;
+}
+.layer-sky::before  { background: linear-gradient(to bottom, var(--seam-sky), transparent); }
+.layer-park::before { background: linear-gradient(to bottom, var(--seam-park), transparent); }
+
 .layer-content {
     position: relative; z-index: 2;
     max-width: 1120px; margin: 0 auto;
-    padding: 120px clamp(18px, 5vw, 56px) 140px;
+    padding: 120px clamp(18px, 5vw, 56px) 160px;
 }
 
 .layer-tag {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--ink); background: var(--paper);
-    padding: 6px 12px 6px 6px; margin-bottom: 22px;
+    display: inline-block;
+    font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
+    color: var(--on-accent); background: var(--accent);
+    padding: 5px 12px; margin-bottom: 18px;
     transition: background-color 0.8s, color 0.8s;
 }
-.layer-tag span { background: var(--frame); color: var(--paper); padding: 2px 6px; transition: inherit; }
-
 .layer-title {
     display: inline-block; font-size: clamp(1.8rem, 3.6vw, 2.6rem);
     color: var(--ink); background: var(--paper); padding: 8px 14px; margin-bottom: 28px;
@@ -122,8 +131,9 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
     clip-path: polygon(0 var(--m), var(--m) var(--m), var(--m) 0, calc(100% - var(--m)) 0, calc(100% - var(--m)) var(--m), 100% var(--m), 100% calc(100% - var(--m)), calc(100% - var(--m)) calc(100% - var(--m)), calc(100% - var(--m)) 100%, var(--m) 100%, var(--m) calc(100% - var(--m)), 0 calc(100% - var(--m)));
     transition: background-color 0.8s, color 0.8s;
 }
-.panel h2, .panel .kicker {
-    font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+.panel-grid .panel h2, .panel .kicker {
+    font-family: "Pixelify Sans", monospace; font-weight: 500;
+    font-size: 1.1rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent);
     padding-bottom: 10px; margin-bottom: 16px; border-bottom: 3px dotted var(--rule);
 }
 .panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
@@ -133,9 +143,9 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .log li { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: 20px; }
 .log li > :not(.log-when) { grid-column: 2; }
-.log-when { grid-row: 1 / span 3; font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--soft); padding-top: 3px; }
-.log h3, .log h4 { font-size: 1.08rem; margin-bottom: 4px; }
-.log h3 span { font-family: "Source Serif 4", serif; font-weight: 400; font-size: 0.98rem; color: var(--soft); }
+.log-when { grid-row: 1 / span 3; font-size: 0.88rem; color: var(--soft); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.log h3, .log h4 { font-size: 1.06rem; margin-bottom: 4px; }
+.log h3 span { font-weight: 400; color: var(--soft); }
 .log p:not(.log-when) { color: var(--soft); font-size: 0.98rem; }
 @media (max-width: 600px) {
     .log li { grid-template-columns: 1fr; }
@@ -148,30 +158,20 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .plain em { color: var(--soft); }
 
 .chips { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li {
-    font-family: "IBM Plex Mono", monospace; font-size: 0.78rem;
-    padding: 3px 9px; border: 2px solid var(--rule); color: var(--ink);
-}
+.chips li { font-size: 0.86rem; padding: 2px 10px; border: 2px solid var(--rule); color: var(--ink); }
 .note { margin-top: 14px !important; font-size: 0.92rem; color: var(--soft); }
 
 /* ==========================================================================
-   LAYER 01 · STRATOSPHERE
+   STRATOSPHERE
    ========================================================================== */
-.layer-strat[data-mode="dark"] {
-    --ink: #E6E9F2; --soft: #A8B0C6; --paper: #0C1325; --frame: #3E4D75; --rule: #2C3858; --accent: #F2C14E; --link: #F2C14E;
-}
-.layer-strat[data-mode="light"] {
-    --ink: #142038; --soft: #45526E; --paper: #F3F0E7; --frame: #142038; --rule: #C8C2B2; --accent: #A4471B; --link: #A4471B;
-}
 .layer-strat { min-height: 100vh; }
-
 .strat-head {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end;
     margin-bottom: 56px;
 }
 .intro { background: var(--paper); padding: 26px 28px; transition: background-color 0.8s; border-left: 6px solid var(--accent); }
-.intro h1 { font-size: clamp(2.3rem, 5.8vw, 4.1rem); font-weight: 600; letter-spacing: 0.01em; margin-bottom: 10px; }
-.role { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--accent); margin-bottom: 16px !important; }
+.intro h1 { font-size: clamp(2.3rem, 5.8vw, 4.1rem); font-weight: 600; margin-bottom: 10px; }
+.role { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 16px !important; }
 .lede { font-size: 1.15rem; max-width: 40em; }
 
 .far-bodies { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -183,71 +183,60 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .far-moon { top: 84px; right: clamp(150px, 17vw, 280px); --px: 4; }
 .far-bodies .body-btn { opacity: 0.55; }
 .far-bodies .body-btn:hover { opacity: 1; transform: translateY(-2px); }
-.layer-strat[data-mode="light"] .far-sun,
-.layer-strat[data-mode="dark"] .far-moon { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 236, 180, 0.6)); }
+:root[data-theme="light"] .far-sun,
+:root[data-theme="dark"] .far-moon { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 236, 180, 0.6)); }
 
-/* Satellite = CV download. Signal waves pulse on hover / focus. */
+/* Satellite = CV download. Signal arcs radiate from the dish on hover / focus. */
 .satellite {
-    position: relative; display: grid; justify-items: center; gap: 10px;
-    text-decoration: none; color: var(--ink); padding: 56px 8px 0; --px: 3;
+    position: relative; display: grid; justify-items: center; gap: 8px;
+    text-decoration: none; color: var(--ink); padding-top: 24px; --px: 3;
 }
-.satellite canvas[data-sprite="satellite"] { animation: bob 4s steps(4) infinite; }
+.sat-art { position: relative; display: grid; animation: bob 4s ease-in-out infinite; }
+.sat-art > canvas { grid-area: 1 / 1; }
+.sat-art .wave { opacity: 0; }
+.satellite:hover .wave, .satellite:focus-visible .wave { animation: radiate 1.2s ease-out infinite; }
+.satellite:hover .wave-2, .satellite:focus-visible .wave-2 { animation-delay: 0.2s; }
+.satellite:hover .wave-3, .satellite:focus-visible .wave-3 { animation-delay: 0.4s; }
 .sat-label {
-    font-family: "Pixelify Sans", monospace; font-size: 1rem;
-    background: var(--accent); color: var(--paper); padding: 6px 12px;
-    transition: background-color 0.8s;
+    font-size: 1rem; font-weight: 600;
+    background: var(--accent); color: var(--on-accent); padding: 6px 14px;
+    transition: background-color 0.8s, color 0.8s;
 }
-.sat-label small { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; opacity: 0.8; margin-left: 6px; }
-.sat-signal { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); pointer-events: none; animation: bob 4s steps(4) infinite; }
-.sat-signal i { position: absolute; left: 0; bottom: 0; transform: translateX(-50%); opacity: 0; }
-.sat-signal canvas { --px: 3; }
-.satellite:hover .sat-signal i,
-.satellite:focus-visible .sat-signal i { animation: radiate 1.2s steps(5) infinite; }
-.satellite:hover .sat-signal i:nth-child(2), .satellite:focus-visible .sat-signal i:nth-child(2) { animation-delay: 0.2s; }
-.satellite:hover .sat-signal i:nth-child(3), .satellite:focus-visible .sat-signal i:nth-child(3) { animation-delay: 0.4s; }
-.satellite:hover .sat-label { filter: brightness(1.1); }
+.sat-label small { font-size: 0.78rem; font-weight: 400; opacity: 0.85; margin-left: 6px; }
 
 @keyframes radiate { 0% { opacity: 0; } 25% { opacity: 1; } 70% { opacity: 0.85; } 100% { opacity: 0; } }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 
 @media (max-width: 760px) {
     .strat-head { grid-template-columns: 1fr; }
-    .satellite { justify-self: start; padding-top: 48px; }
+    .satellite { justify-self: start; }
     .far-sun { top: 70px; right: 24px; }
     .far-moon { top: 70px; right: 84px; }
 }
 
 /* ==========================================================================
-   LAYER 02 · SKY
+   SKY
    ========================================================================== */
-.layer-sky[data-mode="day"] {
-    --ink: #1B2638; --soft: #4A566B; --paper: #FBF8F0; --frame: #1B2638; --rule: #D2CCBD; --accent: #23617F; --link: #23617F;
-}
-.layer-sky[data-mode="night"] {
-    --ink: #ECE8DA; --soft: #B3B6C6; --paper: #111933; --frame: #7D8BBA; --rule: #2E3A62; --accent: #F0C96A; --link: #F0C96A;
-}
 .layer-sky { min-height: 100vh; }
 .layer-sky .layer-content { padding-top: 260px; }
 .layer-sky .body-btn { left: 0; top: 0; --px: 4; z-index: 1; will-change: transform; }
 .layer-sky .body-btn[hidden] { display: none; }
 .layer-sky .body-btn:hover canvas { filter: brightness(1.08); }
 
-.thesis-title { font-family: "Source Serif 4", serif; font-style: italic; font-size: 1.15rem; line-height: 1.45; }
+.thesis-title { font-style: italic; font-size: 1.15rem; line-height: 1.45; }
 
 .contact-strip { list-style: none; padding: 0; margin: 30px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .contact-strip a {
-    display: inline-block; font-family: "Pixelify Sans", monospace; text-decoration: none;
+    display: inline-block; font-weight: 600; text-decoration: none;
     background: var(--paper); color: var(--ink); padding: 8px 14px; border: 3px solid var(--frame);
     transition: background-color 0.8s, color 0.8s, border-color 0.8s;
 }
-.contact-strip a:hover { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.contact-strip a:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 /* ==========================================================================
-   LAYER 03 · PARK
+   PARK
    ========================================================================== */
-.layer-park { height: 100vh; min-height: 640px; --ink: #1F2A1C; --paper: #F2EEDD; --frame: #1F2A1C; }
-.layer-park[data-mode="night"] { --ink: #ECE6CF; --paper: #141C1A; --frame: #6E8A6A; }
-.park-tag { position: absolute; top: 90px; left: clamp(18px, 5vw, 56px); z-index: 2; }
+.layer-park { height: 100vh; min-height: 640px; }
 
 .park-stage {
     position: absolute; left: 0; right: 0; bottom: 16%; z-index: 2;
@@ -259,18 +248,18 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 @media (max-width: 640px)  { .park-stage { --px: 1.5; gap: 0; } }
 
 .bulb-plant { --px: 3; position: relative; z-index: 1; border: 0; padding: 0; margin: 0 0 -2px; background: none; cursor: pointer; transform-origin: 50% 100%; }
+.bulb-plant:hover { animation: sway 1.2s steps(4) infinite; }
+@keyframes sway { 0%, 100% { rotate: 0deg; } 25% { rotate: -2deg; } 75% { rotate: 2deg; } }
 @media (max-width: 1100px) { .bulb-plant { --px: 2.5; } }
 @media (max-width: 640px) {
     .bulb-plant { --px: 1.5; }
     .bp-l2 { margin-left: -14px; } .bp-r2 { margin-left: -14px; }
     .tree { margin: 0 -22px; }
 }
-.bulb-plant:hover { animation: sway 1.2s steps(4) infinite; }
-@keyframes sway { 0%, 100% { rotate: 0deg; } 25% { rotate: -2deg; } 75% { rotate: 2deg; } }
 
 .tree { position: relative; margin: 0 clamp(0px, 2vw, 32px); }
-.tree > canvas { transition: filter 0.9s steps(6); }
-.layer-park[data-mode="night"] .tree > canvas { filter: brightness(0.62) saturate(0.75) hue-rotate(12deg); }
+.tree > canvas { transition: filter 0.9s ease; }
+:root[data-theme="dark"] .tree > canvas { filter: brightness(0.62) saturate(0.75) hue-rotate(12deg); }
 .nest-spot { position: absolute; transform: translate(-50%, -100%); display: grid; place-items: end center; }
 .nest-spot > * { grid-area: 1 / 1; }
 .nest-spot::before { content: ""; position: absolute; inset: -40% -30%; } /* generous hover zone around the fork */
@@ -282,19 +271,98 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 
 .park-foot {
     position: absolute; bottom: 14px; left: 0; right: 0; z-index: 2; text-align: center;
-    font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: rgba(242, 238, 221, 0.85);
+    font-size: 0.85rem; color: rgba(242, 238, 221, 0.9);
 }
 
-/* fireflies at night */
 .firefly { position: absolute; width: 4px; height: 4px; background: #F7E27A; z-index: 1; opacity: 0; pointer-events: none; }
-.layer-park[data-mode="night"] .firefly { animation: blink 3.2s steps(4) infinite; }
+:root[data-theme="dark"] .firefly { animation: blink 3.2s steps(4) infinite; }
 @keyframes blink { 0%, 100% { opacity: 0; } 40%, 60% { opacity: 1; } }
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-    .satellite:hover .sat-signal i, .satellite:focus-visible .sat-signal i { animation: none; opacity: 1; }
-}
 
 /* Let clicks fall through empty parts of the content column to the sun / moon behind it */
 .layer-content, .strat-head, .panel-grid, .contact-strip { pointer-events: none; }
 .intro, .satellite, .panel, .layer-tag, .layer-title, .contact-strip li { pointer-events: auto; }
+
+/* ==========================================================================
+   SUBPAGES (About, Blog, posts, 404): content over the park meadow
+   ========================================================================== */
+.page-backdrop { position: fixed; inset: 0; z-index: 0; }
+.page-backdrop canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.page-shell {
+    position: relative; z-index: 1;
+    max-width: 820px; margin: 0 auto;
+    padding: 110px clamp(14px, 4vw, 32px) 34vh;
+}
+.page-shell > .panel > .panel-in { padding: clamp(24px, 5vw, 48px); }
+.page-foot { text-align: center; font-size: 0.85rem; color: var(--ink); background: var(--paper); display: table; margin: 24px auto 0 !important; padding: 4px 12px; }
+
+/* long-form text */
+.prose { font-size: 1.08rem; line-height: 1.75; }
+.biome-page .prose > * + * { margin-top: 1.1em; }
+.biome-page .prose h2 { font-size: 1.5rem; margin-top: 2em; color: var(--accent); }
+.prose h3 { font-size: 1.2rem; margin-top: 1.6em; }
+.prose hr { border: 0; border-top: 3px dotted var(--rule); margin: 2.2em 0; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: 0.4em; }
+.prose blockquote { margin: 1.4em 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--accent); color: var(--soft); font-style: italic; }
+.prose code { font-size: 0.92em; background: var(--rule); padding: 1px 5px; }
+.prose img { max-width: 100%; height: auto; display: block; }
+
+.post-header { margin-bottom: 32px; padding-bottom: 22px; border-bottom: 3px dotted var(--rule); }
+.post-header .date { display: block; font-size: 0.9rem; color: var(--soft); margin-bottom: 10px; }
+/* Post titles are often Vietnamese; the pixel face has no Vietnamese glyphs, so titles of writing use the serif */
+.biome-page .post-header h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 4.6vw, 2.6rem); margin-bottom: 12px; }
+.biome-page .post-header.is-page h1 { font-family: "Pixelify Sans", monospace; font-weight: 500; }
+.post-header .description { color: var(--soft); font-style: italic; font-size: 1.1rem; }
+.post-image-main { margin: 0 0 32px; border: 3px solid var(--frame); }
+.post-image-main img { width: 100%; display: block; }
+
+/* buttons */
+.button {
+    display: inline-block; font: 600 0.95rem/1 "Source Serif 4", Georgia, serif; text-decoration: none; cursor: pointer;
+    background: var(--paper); color: var(--ink); border: 3px solid var(--frame); padding: 9px 16px;
+    transition: background-color 0.3s, color 0.3s;
+}
+.button:hover, .button.active { background: var(--frame); color: var(--paper); }
+.button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.button.primary:hover { filter: brightness(1.08); }
+.button-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* blog archive */
+.archive-header { text-align: center; margin-bottom: 28px; }
+.archive-header h1 { font-size: clamp(2rem, 4.6vw, 2.8rem); margin-bottom: 8px; }
+.archive-header p { color: var(--soft); font-style: italic; }
+.filter-sorting-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.blog-post-item { display: flex; flex-direction: column; border: 3px solid var(--frame); background: var(--paper); }
+.blog-post-item .image-fit { display: block; height: 150px; overflow: hidden; border-bottom: 3px solid var(--frame); }
+.blog-post-item .image-fit img { width: 100%; height: 100%; object-fit: cover; }
+.blog-post-item .post-content { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.blog-post-item .date { font-size: 0.85rem; color: var(--soft); }
+.blog-post-item h3 { font-size: 1.12rem; margin: 6px 0 8px; }
+.blog-post-item h3 a { color: var(--ink); text-decoration: none; }
+.blog-post-item h3 a:hover { color: var(--accent); text-decoration: underline; }
+.blog-post-item p { color: var(--soft); font-size: 0.95rem; flex: 1; margin-bottom: 14px; }
+.blog-post-item .actions { margin-top: auto; }
+
+/* riddle gate */
+#password-gate { text-align: center; }
+#password-gate h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 20px; }
+.gate-icon { color: var(--accent); margin-bottom: 18px; display: flex; justify-content: center; }
+.riddle-text { font-style: italic; font-size: 1.1rem; line-height: 1.8; color: var(--soft); margin-bottom: 26px; }
+.riddle-text strong { color: var(--ink); font-style: normal; }
+#password-input {
+    width: min(100%, 360px); font: 1.05rem "Source Serif 4", Georgia, serif; text-align: center;
+    padding: 10px 14px; background: var(--paper); color: var(--ink); border: 3px solid var(--frame); outline: none;
+}
+#password-input:focus { border-color: var(--accent); }
+#error-message { margin-top: 16px; color: var(--accent); font-weight: 600; }
+.shake { animation: shake 0.4s steps(4); }
+@keyframes shake { 25% { translate: -6px 0; } 50% { translate: 6px 0; } 75% { translate: -3px 0; } }
+
+.not-found { text-align: center; }
+.not-found h1 { font-size: clamp(3rem, 10vw, 5rem); margin-bottom: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .satellite:hover .wave, .satellite:focus-visible .wave { animation: none; opacity: 1; }
+}
