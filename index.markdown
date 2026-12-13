@@ -1,118 +1,203 @@
 ---
-layout: default
+layout: biome
 title: Home
-description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student at the University of Waterloo. Studying AI-human decision making, DEI, and human sexuality using data science tools."
+description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student at the University of Waterloo, studying human-AI interaction, algorithmic decision making, and workplace justice."
 ---
 
-<!-- Hero -->
-<section id="intro">
-    <div class="intro-text">
-        <p class="eyebrow">Industrial &amp; Organizational Psychology</p>
-        <h1>Duy-Kiet (Keir) Bui</h1>
-        <p class="lede">An aspiring I/O psychologist born in Vietnam, currently pursuing a MASc at the University of Waterloo. I use data science to study AI-human decision making, diversity and inclusion, and human sexuality.</p>
-        <div class="button-group">
-            <a href="#research" class="button primary">Research focus</a>
-            <a href="{{ '/about/' | relative_url }}" class="button">About me</a>
-        </div>
+<!-- ============================================================
+     LAYER 01 · STRATOSPHERE — career overview, CV download
+     Sun / moon (far away) switch this layer between light and dark.
+     ============================================================ -->
+<section id="stratosphere" class="layer layer-strat" data-mode="dark" aria-labelledby="strat-title">
+    <div class="backdrop">
+    <canvas class="layer-bg" data-scene="strat" data-variant="light" aria-hidden="true"></canvas>
+    <canvas class="layer-bg" data-scene="strat" data-variant="dark" aria-hidden="true"></canvas>
+    <div class="far-bodies">
+        <button type="button" class="body-btn far-sun" data-set-mode="light" aria-label="Sun: switch this layer to light mode">
+            <canvas data-sprite="sunFar" aria-hidden="true"></canvas>
+        </button>
+        <button type="button" class="body-btn far-moon" data-set-mode="dark" aria-label="Moon: switch this layer to dark mode">
+            <canvas data-sprite="moonFar" aria-hidden="true"></canvas>
+        </button>
     </div>
-    <div class="portrait">
-        <img src="{{ '/images/avatar.jpg' | relative_url }}" alt="Portrait of Duy-Kiet (Keir) Bui at a lakeside at sunset" />
     </div>
-</section>
 
-<!-- Research Interests -->
-<section id="research">
-    <h2 class="section-title">Research focus</h2>
-    <ol class="focus-list">
-        <li class="focus-item">
-            <span class="num">01</span>
-            <h3>AI-human decision making</h3>
-            <p>How people and AI systems make decisions together, and how judgment, trust, and accountability play out in organizational settings.</p>
-        </li>
-        <li class="focus-item">
-            <span class="num">02</span>
-            <h3>Diversity, equity &amp; inclusion</h3>
-            <p>Systemic inequality, regional barriers, and marginalization in academic, professional, and societal structures.</p>
-        </li>
-        <li class="focus-item">
-            <span class="num">03</span>
-            <h3>Human sexuality</h3>
-            <p>Intimacy, adult attachment styles, and development, approached from a developmental and quantitative perspective.</p>
-        </li>
-    </ol>
-</section>
+    <div class="layer-content">
+        <p class="layer-tag"><span>01</span> Stratosphere &middot; Career</p>
 
-<!-- Interactive Resume Section -->
-<section id="resume">
-    <h2 class="section-title">Profile</h2>
-    <div class="resume-container">
-        <div class="resume-grid">
-            <div class="resume-column">
-                <h3>Education</h3>
-                <div class="resume-item">
-                    <h4>MASc, University of Waterloo</h4>
-                    <div class="meta">Currently in progress</div>
-                </div>
-                <div class="resume-item">
-                    <h4>BSc in Psychology (Honours)</h4>
-                    <div class="meta">Minor in Data Science</div>
-                    <p>Rigorous training in quantitative research methodologies, data analysis, and advanced psychological principles.</p>
-                </div>
-                <div class="resume-item">
-                    <h4>Directed Studies &amp; Research</h4>
-                    <div class="meta">I/O Psychology &amp; Behavioral Science</div>
-                    <p>Focusing on statistical modeling, survey design, and practical interventions to address income and knowledge disparities.</p>
-                </div>
+        <div class="strat-head">
+            <div class="intro">
+                <h1 id="strat-title">Duy-Kiet (Keir) Bui</h1>
+                <p class="role">Industrial-Organizational Psychology &middot; MASc, University of Waterloo</p>
+                <p class="lede">I am an aspiring I/O psychologist born and raised in Vietnam. I combine psychological theory with data science to study how people and algorithms make decisions together at work, and whether those decisions are fair.</p>
             </div>
-            <div class="resume-column">
-                <h3>Toolbox</h3>
-                <p class="resume-intro">
-                    Combining psychological theories with data analysis methods to unlock data-driven insights.
-                </p>
-                <div class="skills-tags">
-                    <span class="skill-tag">R Programming</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Data Visualization</span>
-                    <span class="skill-tag">Survey Design</span>
-                    <span class="skill-tag">Psychometrics</span>
-                    <span class="skill-tag">Statistical Modeling</span>
-                    <span class="skill-tag">Experimental Design</span>
-                    <span class="skill-tag">Git Version Control</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="resume-actions">
-            <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}" class="button primary" download>Download CV (PDF)</a>
-        </div>
-    </div>
-</section>
 
-<!-- Public Posts Section -->
-<section class="posts">
-    <h2 class="section-title">Notes</h2>
-    <div class="posts-grid">
-        {% assign public_posts = site.posts | where_exp: "item", "item.path contains 'public/'" %}
-        {% if public_posts.size > 0 %}
-            {% for post in public_posts %}
-            <article class="blog-post-item">
-                {% if post.image %}
-                <a href="{{ post.url | relative_url }}" class="image-fit">
-                    <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" />
-                </a>
-                {% endif %}
-                <div class="post-content">
-                    <span class="date">{{ post.date | date_to_string }}</span>
-                    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-                    <p>{{ post.excerpt | strip_html | truncatewords: 25 }}</p>
-                    <div class="actions">
-                        <a href="{{ post.url | relative_url }}" class="button">Read Entry</a>
-                    </div>
+            <a class="satellite" href="{{ '/assets/pdf/cv.pdf' | relative_url }}" download aria-label="Download my CV (PDF)">
+                <span class="sat-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+                <canvas data-sprite="satellite" aria-hidden="true"></canvas>
+                <span class="sat-label">Download CV <small>PDF</small></span>
+            </a>
+        </div>
+
+        <div class="panel-grid">
+            <article class="panel panel-wide">
+                <div class="panel-in">
+                    <h2>Experience</h2>
+                    <ol class="log">
+                        <li>
+                            <p class="log-when">Sep 2024 &ndash; Present</p>
+                            <h3>Subject Tutor <span>&middot; Student Learning Hub, UBC Okanagan</span></h3>
+                            <p>One-on-one coaching in statistics, psychology, and data science for 30+ students, 8+ hours a week.</p>
+                        </li>
+                        <li>
+                            <p class="log-when">May 2024 &ndash; Present</p>
+                            <h3>Research Assistant <span>&middot; Social Interaction &amp; Perception Lab, UBC Okanagan</span></h3>
+                            <p>Ran 30+ online speed-dating and first-impression experiments, coded 100+ dyadic conversations, and cut data-cleaning time by 30% with Excel-VBA automation.</p>
+                        </li>
+                        <li>
+                            <p class="log-when">May 2025 &ndash; Jul 2025</p>
+                            <h3>Translator <span>&middot; Sleep Health Equity Engagement Project, UBC Okanagan</span></h3>
+                            <p>Translated the Sleep Health Equity Survey into Vietnamese under a double-translation and reconciliation protocol.</p>
+                        </li>
+                        <li>
+                            <p class="log-when">Jun 2023 &ndash; Aug 2023</p>
+                            <h3>Business Consulting Intern <span>&middot; Ernst &amp; Young, Hanoi</span></h3>
+                            <p>Adapted a KSAO career-orientation model to the Vietnamese labour context and built a zero-cost English&ndash;Vietnamese translation tool in Python.</p>
+                        </li>
+                    </ol>
                 </div>
             </article>
-            {% endfor %}
-        {% else %}
-            <p class="empty-note">No public notes yet. Check back soon.</p>
-        {% endif %}
+
+            <article class="panel">
+                <div class="panel-in">
+                    <h2>Awards</h2>
+                    <ul class="plain">
+                        <li><strong>International Major Entrance Scholarship</strong>, UBC &middot; $80,000</li>
+                        <li><strong>Outstanding International Student Award</strong>, UBC &middot; $20,000</li>
+                        <li><strong>International Scholar Award</strong>, University of Toronto &middot; $100,000 <em>(declined)</em></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-in">
+                    <h2>Toolbox</h2>
+                    <ul class="chips">
+                        <li>R</li><li>Python</li><li>SQL</li><li>Psychometrics</li><li>IRT</li><li>SEM</li>
+                        <li>Factor analysis</li><li>GLMs</li><li>Time series</li><li>Machine learning</li><li>Survey design</li><li>Qualtrics</li>
+                    </ul>
+                    <p class="note">English (proficient) &middot; Vietnamese (native)</p>
+                </div>
+            </article>
+        </div>
     </div>
+</section>
+
+<!-- ============================================================
+     LAYER 02 · SKY — degree, thesis, interests, links
+     Sun (right) -> night; moon (left) -> day. Time-lapse transition.
+     ============================================================ -->
+<section id="sky" class="layer layer-sky" data-mode="day" aria-labelledby="sky-title">
+    <div class="backdrop">
+    <canvas class="layer-bg sky-canvas" aria-hidden="true"></canvas>
+    <button type="button" class="body-btn sky-sun" data-sky="night" aria-label="Sun: fast-forward to night">
+        <canvas data-sprite="sun" aria-hidden="true"></canvas>
+    </button>
+    <button type="button" class="body-btn sky-moon" data-sky="day" aria-label="Moon: fast-forward to day">
+        <canvas data-sprite="moon" aria-hidden="true"></canvas>
+    </button>
+    </div>
+
+    <div class="layer-content">
+        <p class="layer-tag"><span>02</span> Sky &middot; Research</p>
+        <h2 id="sky-title" class="layer-title">Education &amp; research</h2>
+
+        <div class="panel-grid">
+            <article class="panel">
+                <div class="panel-in">
+                    <h3 class="kicker">Degrees</h3>
+                    <ol class="log">
+                        <li>
+                            <p class="log-when">In progress</p>
+                            <h4>MASc &middot; University of Waterloo</h4>
+                        </li>
+                        <li>
+                            <p class="log-when">2026</p>
+                            <h4>B.Sc. Honours in Psychology &middot; UBC Okanagan</h4>
+                            <p>Minor in Data Science &middot; cumulative average 89.8%</p>
+                        </li>
+                    </ol>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-in">
+                    <h3 class="kicker">Current thesis</h3>
+                    <p>How people work alongside algorithms when decisions about them are on the line, and what makes those decisions feel just.</p>
+                    <ul class="chips">
+                        <li>Human-AI interaction</li>
+                        <li>Algorithmic decision making</li>
+                        <li>Human-in-the-loop</li>
+                        <li>Workplace justice</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-in">
+                    <h3 class="kicker">Honours thesis</h3>
+                    <p class="thesis-title">&ldquo;Long-Distance vs. Geographically Close Relationships: Openness Toward Consensual Non-monogamy&rdquo;</p>
+                    <p class="note">A quantitative study of how relationship distance predicts openness toward consensual non-monogamy.</p>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-in">
+                    <h3 class="kicker">Other interests</h3>
+                    <ul class="plain">
+                        <li><strong>Human sexuality &amp; relationships</strong>: attachment, intimacy, adult development</li>
+                        <li><strong>Diversity, equity &amp; inclusion</strong>: regional inequality and institutional barriers</li>
+                        <li><strong>Psychometrics</strong>: measurement and latent-variable modelling</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+
+        <ul class="contact-strip" aria-label="Elsewhere">
+            <li><a href="https://www.linkedin.com/in/duy-kiet-bui" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
+            <li><a href="https://github.com/Chlorophriend" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a></li>
+            <li><a href="mailto:student.duykietbui@gmail.com">student.duykietbui@gmail.com</a></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ============================================================
+     LAYER 03 · PARK — empty for now. The old tree hides a nest.
+     Bulb plants toggle day / night.
+     ============================================================ -->
+<section id="park" class="layer layer-park" data-mode="day" aria-label="Park">
+    <canvas class="layer-bg" data-scene="park" data-variant="day" aria-hidden="true"></canvas>
+    <canvas class="layer-bg" data-scene="park" data-variant="night" aria-hidden="true"></canvas>
+
+    <p class="layer-tag park-tag"><span>03</span> Park</p>
+
+    <div class="park-stage">
+        <button type="button" class="bulb-plant bp-l1" aria-label="Bulb plant: switch the park between day and night"><canvas data-sprite="bulbPlantTall" aria-hidden="true"></canvas></button>
+        <button type="button" class="bulb-plant bp-l2" aria-label="Bulb plant: switch the park between day and night"><canvas data-sprite="bulbPlantShort" aria-hidden="true"></canvas></button>
+
+        <div class="tree">
+            <canvas data-sprite="tree" aria-hidden="true"></canvas>
+            <div class="nest-spot">
+                <div class="nest">
+                    <canvas data-sprite="nest" aria-hidden="true"></canvas>
+                    <a class="egg" href="{{ '/blog/' | relative_url }}" aria-label="An egg in a nest"><canvas data-sprite="egg" aria-hidden="true"></canvas></a>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="bulb-plant bp-r1" aria-label="Bulb plant: switch the park between day and night"><canvas data-sprite="bulbPlantShort" aria-hidden="true"></canvas></button>
+        <button type="button" class="bulb-plant bp-r2" aria-label="Bulb plant: switch the park between day and night"><canvas data-sprite="bulbPlantTall" aria-hidden="true"></canvas></button>
+    </div>
+
+    <footer class="park-foot">&copy; {{ "now" | date: "%Y" }} {{ site.title }}</footer>
 </section>
