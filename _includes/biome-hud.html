@@ -1,0 +1,12 @@
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="hud" aria-label="Site">
+        <a href="{{ '/' | relative_url }}" class="hud-brand">{{ site.title }}</a>
+        <nav class="hud-links" aria-label="Primary">
+            <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about/' %} aria-current="page"{% endif %}>About</a>
+            <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}" download>CV</a>
+            <button type="button" class="hud-theme" aria-label="Switch between day and night">
+                <canvas class="ht-sun" data-sprite="sunFar" aria-hidden="true"></canvas>
+                <canvas class="ht-moon" data-sprite="moonFar" aria-hidden="true"></canvas>
+            </button>
+        </nav>
+    </header>

@@ -5,25 +5,25 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student a
 ---
 
 <!-- ============================================================
-     LAYER 01 · STRATOSPHERE — career overview, CV download
-     Sun / moon (far away) switch this layer between light and dark.
+     LAYER 01 · STRATOSPHERE — about / career, CV download
+     Every sun, moon and bulb plant switches the whole site between day and night.
      ============================================================ -->
-<section id="stratosphere" class="layer layer-strat" data-mode="dark" aria-labelledby="strat-title">
+<section id="stratosphere" class="layer layer-strat" aria-labelledby="strat-title">
     <div class="backdrop">
     <canvas class="layer-bg" data-scene="strat" data-variant="light" aria-hidden="true"></canvas>
     <canvas class="layer-bg" data-scene="strat" data-variant="dark" aria-hidden="true"></canvas>
     <div class="far-bodies">
-        <button type="button" class="body-btn far-sun" data-set-mode="light" aria-label="Sun: switch this layer to light mode">
+        <button type="button" class="body-btn far-sun" data-set-mode="light" aria-label="Sun: switch the site to day">
             <canvas data-sprite="sunFar" aria-hidden="true"></canvas>
         </button>
-        <button type="button" class="body-btn far-moon" data-set-mode="dark" aria-label="Moon: switch this layer to dark mode">
+        <button type="button" class="body-btn far-moon" data-set-mode="dark" aria-label="Moon: switch the site to night">
             <canvas data-sprite="moonFar" aria-hidden="true"></canvas>
         </button>
     </div>
     </div>
 
     <div class="layer-content">
-        <p class="layer-tag"><span>01</span> Stratosphere &middot; Career</p>
+        <p class="layer-tag">About</p>
 
         <div class="strat-head">
             <div class="intro">
@@ -33,8 +33,12 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student a
             </div>
 
             <a class="satellite" href="{{ '/assets/pdf/cv.pdf' | relative_url }}" download aria-label="Download my CV (PDF)">
-                <span class="sat-signal" aria-hidden="true"><i></i><i></i><i></i></span>
-                <canvas data-sprite="satellite" aria-hidden="true"></canvas>
+                <span class="sat-art" aria-hidden="true">
+                    <canvas data-sprite="satellite"></canvas>
+                    <canvas class="wave wave-1" data-sprite="wave1"></canvas>
+                    <canvas class="wave wave-2" data-sprite="wave2"></canvas>
+                    <canvas class="wave wave-3" data-sprite="wave3"></canvas>
+                </span>
                 <span class="sat-label">Download CV <small>PDF</small></span>
             </a>
         </div>
@@ -97,19 +101,18 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student a
      LAYER 02 · SKY — degree, thesis, interests, links
      Sun (right) -> night; moon (left) -> day. Time-lapse transition.
      ============================================================ -->
-<section id="sky" class="layer layer-sky" data-mode="day" aria-labelledby="sky-title">
+<section id="sky" class="layer layer-sky" aria-labelledby="sky-title">
     <div class="backdrop">
     <canvas class="layer-bg sky-canvas" aria-hidden="true"></canvas>
-    <button type="button" class="body-btn sky-sun" data-sky="night" aria-label="Sun: fast-forward to night">
+    <button type="button" class="body-btn sky-sun" data-sky="night" aria-label="Sun: fast-forward the site to night">
         <canvas data-sprite="sun" aria-hidden="true"></canvas>
     </button>
-    <button type="button" class="body-btn sky-moon" data-sky="day" aria-label="Moon: fast-forward to day">
+    <button type="button" class="body-btn sky-moon" data-sky="day" aria-label="Moon: fast-forward the site to day">
         <canvas data-sprite="moon" aria-hidden="true"></canvas>
     </button>
     </div>
 
     <div class="layer-content">
-        <p class="layer-tag"><span>02</span> Sky &middot; Research</p>
         <h2 id="sky-title" class="layer-title">Education &amp; research</h2>
 
         <div class="panel-grid">
@@ -175,15 +178,13 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student a
      LAYER 03 · PARK — empty for now. The old tree hides a nest.
      Bulb plants toggle day / night.
      ============================================================ -->
-<section id="park" class="layer layer-park" data-mode="day" aria-label="Park">
-    <canvas class="layer-bg" data-scene="park" data-variant="day" aria-hidden="true"></canvas>
-    <canvas class="layer-bg" data-scene="park" data-variant="night" aria-hidden="true"></canvas>
-
-    <p class="layer-tag park-tag"><span>03</span> Park</p>
+<section id="park" class="layer layer-park" aria-label="Park">
+    <canvas class="layer-bg" data-scene="park" data-variant="light" aria-hidden="true"></canvas>
+    <canvas class="layer-bg" data-scene="park" data-variant="dark" aria-hidden="true"></canvas>
 
     <div class="park-stage">
-        <button type="button" class="bulb-plant bp-l1" aria-label="Bulb plant: switch the park between day and night"><canvas data-sprite="bulbPlantTall" aria-hidden="true"></canvas></button>
-        <button type="button" class="bulb-plant bp-l2" aria-label="Bulb plant: switch the park between day and night"><canvas data-sprite="bulbPlantShort" aria-hidden="true"></canvas></button>
+        <button type="button" class="bulb-plant bp-l1" aria-label="Bulb plant: switch the site between day and night"><canvas data-sprite="bulbPlantTall" aria-hidden="true"></canvas></button>
+        <button type="button" class="bulb-plant bp-l2" aria-label="Bulb plant: switch the site between day and night"><canvas data-sprite="bulbPlantShort" aria-hidden="true"></canvas></button>
 
         <div class="tree">
             <canvas data-sprite="tree" aria-hidden="true"></canvas>
@@ -195,8 +196,8 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student a
             </div>
         </div>
 
-        <button type="button" class="bulb-plant bp-r1" aria-label="Bulb plant: switch the park between day and night"><canvas data-sprite="bulbPlantShort" aria-hidden="true"></canvas></button>
-        <button type="button" class="bulb-plant bp-r2" aria-label="Bulb plant: switch the park between day and night"><canvas data-sprite="bulbPlantTall" aria-hidden="true"></canvas></button>
+        <button type="button" class="bulb-plant bp-r1" aria-label="Bulb plant: switch the site between day and night"><canvas data-sprite="bulbPlantShort" aria-hidden="true"></canvas></button>
+        <button type="button" class="bulb-plant bp-r2" aria-label="Bulb plant: switch the site between day and night"><canvas data-sprite="bulbPlantTall" aria-hidden="true"></canvas></button>
     </div>
 
     <footer class="park-foot">&copy; {{ "now" | date: "%Y" }} {{ site.title }}</footer>
