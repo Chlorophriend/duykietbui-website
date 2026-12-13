@@ -45,12 +45,12 @@ description: "Duy-Kiet (Keir) Bui - Aspiring I/O psychologist and MASc student a
                     <h2>Experience</h2>
                     <ol class="log">
                         <li>
-                            <p class="log-when">Sep 2024 &ndash; Present</p>
+                            <p class="log-when">Sep 2024 &ndash; Apr 2026</p>
                             <h3>Subject Tutor <span>&middot; Student Learning Hub, UBC Okanagan</span></h3>
                             <p>One-on-one coaching in statistics, psychology, and data science for 30+ students, 8+ hours a week.</p>
                         </li>
                         <li>
-                            <p class="log-when">May 2024 &ndash; Present</p>
+                            <p class="log-when">May 2024 &ndash; Apr 2026</p>
                             <h3>Research Assistant <span>&middot; Social Interaction &amp; Perception Lab, UBC Okanagan</span></h3>
                             <p>Ran 30+ online speed-dating and first-impression experiments, coded 100+ dyadic conversations, and cut data-cleaning time by 30% with Excel-VBA automation.</p>
                         </li>
